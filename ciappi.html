@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugo Ciappi — Giorgia Migliorini</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,400;1,500;1,600;1,900&family=Inter:wght@400;500;600&display=swap">
+<style>
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#ffffff; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; width:100%; height:auto; object-fit:cover; }
+
+  :root{
+    --pad: clamp(20px, 4.5vw, 64px);
+    --paper: #ffffff;
+    --ink: #0B0A0A;
+    --mut: rgba(11,10,10,0.56);
+    --purple: #5B2557;
+    --blush: #F6DCE8;
+  }
+
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.6;
+  }
+
+  .serif-italic{ font-family:'Fraunces', serif; font-weight:500; font-style:italic; letter-spacing:0; }
+
+  .proj-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: var(--pad);
+  }
+  .proj-nav a{ font-size:13px; font-weight:500; transition:opacity 0.2s; }
+  .proj-nav a:hover{ opacity:0.55; }
+
+  .proj-head{
+    padding: 0 var(--pad) 12px;
+    max-width:900px;
+  }
+  .proj-title{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:clamp(30px, 5.2vw, 56px);
+    letter-spacing:-0.01em;
+    margin:0 0 10px;
+  }
+  .proj-cat{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:16px;
+    color:var(--mut);
+  }
+  .proj-dek{
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    color:var(--mut);
+    max-width:640px;
+    margin-top:16px;
+    line-height:1.6;
+  }
+
+  .proj-media{
+    position:relative;
+    width:100vw;
+    left:50%;
+    margin-left:-50vw;
+    height:clamp(320px, 48vw, 620px);
+    overflow:hidden;
+  }
+  .proj-media img{ width:100%; height:100%; object-fit:cover; border-radius:0; }
+
+  .proj-keywords{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding: 40px var(--pad) 0;
+    max-width:760px;
+  }
+  .kw-tag{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border:1px solid rgba(11,10,10,0.2);
+    border-radius:100px;
+    padding:8px 16px;
+  }
+
+  .proj-source{
+    padding: 20px var(--pad) 0;
+    max-width:760px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:14px;
+    color:var(--mut);
+  }
+  .proj-source a{ border-bottom:1px solid rgba(11,10,10,0.3); transition:opacity 0.2s; }
+  .proj-source a:hover{ opacity:0.55; }
+
+  .lang-toggle{
+    display:flex;
+    gap:8px;
+    padding: 36px var(--pad) 0;
+  }
+  .lang-btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.02em;
+    padding:8px 18px;
+    border-radius:100px;
+    border:1px solid rgba(11,10,10,0.2);
+    background:transparent;
+    color:var(--mut);
+    cursor:pointer;
+    transition:background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .lang-btn.active{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+
+  .article{
+    padding: 24px var(--pad) 140px;
+    max-width:680px;
+  }
+  .article[hidden]{ display:none; }
+  .article p{
+    margin:0 0 20px;
+    font-size:16px;
+    line-height:1.75;
+    color:var(--ink);
+  }
+  .article p:first-of-type{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:19px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .article em{ font-family:'Fraunces', serif; font-style:italic; }
+  .article-byline{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.02em;
+    color:var(--mut);
+    margin-bottom:28px;
+  }
+  .article .q{
+    font-family:'Archivo', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    line-height:1.4;
+    letter-spacing:-0.005em;
+    color:var(--ink);
+    margin:40px 0 16px;
+    padding-left:20px;
+    border-left:3px solid var(--purple);
+  }
+  .article .end-note{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--mut);
+    margin-top:8px;
+  }
+
+  @media (max-width:720px){
+    .proj-title{ font-size:clamp(26px,8vw,38px); }
+  }
+</style>
+</head>
+<body>
+  <div class="proj-nav">
+    <a href="index.html">Giorgia Migliorini</a>
+    <a href="index.html#lavori">&larr; Back to Projects</a>
+  </div>
+
+  <div class="proj-head">
+    <h1 class="proj-title">Hugo Ciappi on Painting Confessions, Lies and a Little Irony</h1>
+    <div class="proj-cat">Interview — FUL Magazine</div>
+    <div class="proj-dek">From Florence's graffiti walls to a gallery in Stockholm: a studio visit with the painter turning vulnerability, irony and the daily news into figures on canvas.</div>
+  </div>
+
+  <div class="proj-media">
+    <img src="ciappi-hero.jpg" alt="A painting by Hugo Ciappi, layering overlapping figurative scenes">
+  </div>
+
+  <div class="proj-keywords">
+    <span class="kw-tag">Interview</span>
+    <span class="kw-tag">Studio visit — contemporary painting</span>
+    <span class="kw-tag">Q&amp;A with painter Hugo Ciappi</span>
+    <span class="kw-tag">Published in FUL Magazine</span>
+  </div>
+
+  <div class="proj-source">
+    A studio visit with Hugo Ciappi — the Florence-born, London-trained painter whose thick, figurative canvases turn the people and places of his everyday life into scenes poised between vulnerability and irony, now represented in Sweden by Richter Holtermann Gallery. Photography by Keiko Vasarri. Originally published in <em>FUL Magazine</em> (Firenze Urban Lifestyle).
+  </div>
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-it" onclick="setLang('it')">Italiano</button>
+    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+
+  <article class="article" id="article-it">
+    <div class="article-byline">Intervista di Giorgia Migliorini</div>
+
+    <p>Nel suo studio a San Casciano, Hugo Ciappi tende sulla tela una corda tra malinconia e ironia, che attraversa i luoghi e le persone della sua quotidianità. La sua pittura materica, corposa e abbondante restituisce forme indistinte e figure senza volto, in cui Ciappi riconosce i personaggi della sua vita e, a volte, anche se stesso. Cresciuto tra i graffiti di Firenze, l'Accademia di Belle Arti e un periodo londinese, in pochi anni Ciappi ha esposto tra Londra, Roma, New York e Stoccolma: dal MLAC della Sapienza a The Hole, fino alla personale <em>Meet Me Halfway</em> da Richter Holtermann, la galleria che dal 2026 lo rappresenta ufficialmente.</p>
+
+    <p>Ho conosciuto Hugo nel marzo del 2025, quando la rivista d'arte indipendente berlinese Hometown Journal gli ha dedicato una feature. Da allora non ho smesso di seguirne a distanza il lavoro, osservandolo districarsi e distinguersi tra gli artisti emergenti. Quando finalmente sono andata a trovarlo, è nata l'idea di intervistarlo. In questa strana, ma esaltante, fase di passaggio verso la notorietà, Hugo ha raccontato a FUL Magazine il suo percorso artistico.</p>
+
+    <p class="q">La tua passione per l'arte è nata per le strade di Firenze. Come sei passato dai graffiti alle prime tele?</p>
+
+    <p>Penso sia nato tutto al liceo, con una banda di amici con cui andavo a dipingere. Era l'unico momento della settimana in cui mi sentivo bravo a fare qualcosa: a scuola ero il peggiore della classe e con quello mi riscattavo un po'. È stato un bell'allenamento e un assaggio di quello che faccio adesso. Chi inizia a dipingere da solo parte da cose piccole, magari con l'ossessione per la tecnica. Quello invece era un «lo faccio, venga bene o male, tanto me lo cancelleranno». La parte più pittorica è arrivata solo negli ultimi anni. Per fare i graffiti, però, dovevi aspettare il venerdì o il sabato notte. Passavi la settimana a organizzarti e magari poi diluviava; così restavi tutta la notte sotto la pioggia ad aspettare i dieci minuti in cui smetteva. Pian piano è diventato un limite: sentivo l'urgenza di fare qualcosa con più calma e quando volevo io. Così ho cominciato a dipingere in camera. Tanti di noi, dopo il liceo, hanno fatto l'Accademia e l'hanno finita. Io no: sia per la pandemia, sia perché avevo deciso di andare a vivere a Londra. Il trasferimento ha dato serietà alla cosa. Non era più soltanto «dipingo in casa», ma «cambio vita per farlo».</p>
+
+    <p class="q">I soggetti nei tuoi dipinti sono persone e luoghi della tua quotidianità. Ne emerge una grande vulnerabilità che, nel modo in cui dipingi, si trasforma in un'ironia un po' malinconica, ma sempre molto divertente. Sei consapevole di questo filtro quando lavori, o trovi sia più un meccanismo inconscio?</p>
+
+    <p>Dipende molto da lavoro a lavoro. In alcuni, sembra che abbia preso dei momenti di vulnerabilità e ci abbia riso sopra, anche per ridicolizzare la serietà della pittura figurativa. Altre volte viene più naturale. Quando sono tornato da Londra, dove avevo mangiato tantissimo kebab, ho pensato: voglio fare il ritratto al mio kebabbaro di fiducia. È stato un momento genuino. Allo stesso modo sono nati il ritratto di mia nonna mentre si misura la pressione, o di mio babbo che mi manda a quel paese. Sono momenti veri, sinceri, a volte anche duri, su cui quasi inconsciamente ironizzo. Cerco di cogliere gli attimi in cui una persona è davvero se stessa e, senza accorgersene, risulta un po' ridicola. Se il mezzo, la pittura, è serio e l'immagine che scelgo esprime molta vulnerabilità, ciò che genera il loro accostamento è quasi una presa in giro. Prima mi piaceva la parola «ironico», oggi direi piuttosto «affettuoso». Una stanza, un paesaggio, una natura morta diventano ridicoli, ma non vorrebbero esserlo: vorrebbero essere semplicemente veri. Sinceramente teneri. I dipinti figurativi sono ciò che amo fare di più, ma richiedono tempo e un certo stato mentale. L'ultimo quadro figurativo che ho fatto risale a sei mesi fa. Era appena morto mio nonno e sentivo che fosse il momento giusto. Poi non ci sono più riuscito. Ho dipinto, invece, delle stanze vuote. L'ironia vera e propria la tengo per altre cose. In un quadro ho ritratto la mia ragazza mentre esita a tuffarsi nel fiume. Ci ho messo lei, ma in realtà quello che non voleva fare il bagno ero io. Tanti miei dipinti sono quasi confessioni: uso altri soggetti, che dicono o fanno cose che dico o faccio io. La mostra che farò a Prato a febbraio sarà incentrata un po' su questo: un gioco di accostamenti tra verità, bugie, finzioni. Non importa che tu capisca quale sia la verità: almeno io l'ho detta, zitto zitto!</p>
+
+    <p class="q">Hai firmato da poco con la Richter Holtermann Gallery di Stoccolma. Come è nato questo incontro, e cosa ti ha convinto che fosse lo spazio giusto in cui proporre la tua arte?</p>
+
+    <p>Theo e Igor, i ragazzi di Richter Holtermann, mi avevano contattato prima di aprire la galleria e un giorno Igor mi scrive: «passo da Firenze, mi fermo una notte, vediamoci». È venuto in studio, dove ha fatto una prima selezione delle opere che gli piacevano di più e che riteneva più giuste per la galleria. Un mese dopo è arrivato Theo a prendere tutto. Ho sentito subito una certa vicinanza con loro. Sarà perché hanno cercato di capire davvero cosa faccio, e non è scontato. In genere chi prova a capire il tuo lavoro è chi non pensa solo a vendere. Chi ha solo un interesse economico, magari i lavori troppo grandi non te li fa esporre, anche se aiuterebbero a leggere meglio quelli piccoli, quelli più deboli. Nel 2025 abbiamo fatto la prima mostra, <em>Meet Me Halfway</em>, ed è andata bene, anche economicamente. Abbiamo iniziato a parlare di una collaborazione più lunga e quest'estate è arrivata la proposta di firmare con loro l'esclusiva per la Svezia.</p>
+
+    <p class="q">Portare il proprio lavoro in un nuovo spazio significa anche confrontarsi con nuovi modi di leggerlo e di riceverlo. Per un artista emergente può essere persino un vantaggio: il suo lavoro sfugge ancora alle categorie in cui, col tempo, può essere circoscritto. Ci pensi, quando porti la tua arte in spazi nuovi?</p>
+
+    <p>Esporre fuori dall'Italia, ti direi, è quasi più facile: i quadri acquistano qualcosa di esotico. Se vivessi a Stoccolma e dipingessi quello che vedo lì, probabilmente quei quadri avrebbero più impatto in Italia che in Svezia! Anche se oggi è difficile essere sorpresi. Qualsiasi cosa vedi in galleria è più o meno derivativa, e spesso ci lasciamo influenzare più da come l'arte è selezionata e mostrata che dall'arte in sé.</p>
+
+    <p class="q">Nel documentario <em>Days in the Studio</em> di Hometown Journal del 14 marzo 2025 mostri un quadro nato da un'esperienza spiacevole con un gallerista, parte di una serie in cui rifletti sul mondo delle gallerie. Dentro le opere hai incluso anche delle imitazioni di Jackson Pollock. Quello sfortunato episodio ti ha portato a riflettere su cosa significa esporre, soprattutto per un artista emergente?</p>
+
+    <p>All'inizio della propria carriera, un artista vede le gallerie come una prima occasione di riscontro economico, un modo per rivolgersi a un pubblico interessato all'arte ma, secondo me, nei prossimi dieci anni potrebbero diventare obsolete. C'è il desiderio di liberarsi un po' delle istituzioni e delle loro giustificazioni. Oggi un artista è considerato di rilievo se il suo lavoro ha un valore di mercato. È un meccanismo malato, alimentato anche da quelle gallerie a cui interessa più piazzare un artista ben quotato che l'integrità del suo lavoro.</p>
+
+    <p class="q">Invece capita che dopo una mostra certi quadri spariscano nel nulla. Venduti all'insaputa dell'autore o finiti in depositi e mai pagati.</p>
+
+    <p>Penso che le persone davvero innamorate di quello che vedono sono pochissime. Comprano perché qualcuno attesta che il lavoro dell'artista è valido. Dà una certificazione sul gusto. A te magari piacerebbe una schifezza, ma al momento dell'acquisto ti viene detto: «No, questa schifezza no, te ne propongo un'altra». Che è sempre una schifezza, ma più costosa. Il sistema di valorizzazione dell'arte è diventato un complesso trip mentale. Vale anche per me. Ho amici pittori che vedono nel mio lavoro qualcosa di più riuscito del loro, solo perché sto lavorando di più. Ma la verità è che, anche con un po' di fortuna, mi è stata puntata addosso una lente d'ingrandimento. Così faccio due o tre mostre in più e sembro più bravo, ma non ho niente in più di nessun altro. È anche ciò che succede nel mondo: la maggior parte di quello che sta al centro della nostra attenzione ci viene imposto. Scrolliamo il telefono, guardiamo il telegiornale e subiamo le storie che ci mettono davanti. Scegliamo di subirle. Le persone, me compreso, non vanno a fondo delle cose: si lasciano attirare, quasi in modo nevrotico, dal luccichio, ma poi non vanno a vedere se è un diamante o uno specchio che riflette la luce.</p>
+
+    <p class="q">La prima volta che ci siamo visti mi avevi raccontato che la mostra di Beato Angelico a Palazzo Strozzi ha influenzato, in parte, la serie a cui stai lavorando. Poi però l'ispirazione si è intrecciata con il bisogno di raccontare il presente. Ti va di parlarmene?</p>
+
+    <p>Si tratta di una serie che avevo iniziato quasi due anni fa. Dovevano essere dipinti «completi», cioè includere tutti i generi della pittura classica. Spesso qualcuno mi dice: «Bellissimi i tuoi dipinti, mi piacerebbe tanto avere la tua natura morta». E a me viene da rispondere: «che palle, che te ne fai di una natura morta?». Volevo una scusa per dipingere qualcosa di più grande e complesso. Poi la serie si è trasformata in tutt'altro. Vedevo in giro solo mostre molto autoreferenziali. Leggevo flyer con scritto, sotto il titolo della mostra, «l'interesse dell'artista per il grigiore dei marciapiedi» e pensavo: ma che trip è questo? Ho capito che non era il momento di fare lavori troppo intimi. Il 2026 è stato pieno di notizie terribili, mi sono lasciato guidare da quelle, così sono nati questi lavori. Sono quasi un <em>work in progress</em>: sotto alcune scene ce ne sono altre, notizie del giorno prima, di cui ci siamo già dimenticati. A un certo punto deciderò che sono finiti e quello che resterà sarà ciò su cui valeva la pena soffermarsi a riflettere. Questo flusso continuo di informazioni ci ha come desensibilizzati. Avevo bisogno di prendermi un momento per dare il giusto tempo a ogni cosa, mettendole a modo mio sulla tela: una mappa concettuale di quello che sta succedendo e di come potrebbe essere collegato. Quando poi sono andato a vedere Beato Angelico a Palazzo Strozzi, ho trovato interessanti alcuni lavori costruiti come una sequenza di scene, una accanto all'altra. Era come guardare un film. Guardarlo mi ha aiutato a rallentare, a lavorare con più calma, a essere più minuzioso, per quanto la mano me lo permetta. Al momento, io e Beato Angelico abbiamo uno stile di vita abbastanza simile. Anche lui passava il tempo essenzialmente a dipingere, senza altre preoccupazioni. Mi sento fortunato. Lui però faceva dei sacrifici, perché era un frate. Io, per fortuna, no!</p>
+
+    <p class="q">A febbraio farai una residenza a Prato e l'anno scorso, invece, ne hai fatta una nel deserto, a Hatta, negli Emirati Arabi. Che differenze noti tra il lavoro in studio e quello in residenza?</p>
+
+    <p>Sono andato con una mia vecchia coinquilina di Londra. Per dieci giorni siamo stati completamente isolati in una tenda in mezzo al deserto. Solo dopo ho scoperto che eravamo vicinissimi allo stretto di Hormuz. Dipingere lì è stata un'avventura, una missione alla vecchia maniera. Ma è stato anche molto produttivo, perché mi annoiavo: nel deserto non c'era molto altro da fare. Anche il viaggio è stato stimolante. All'andata ci siamo fermati ad Abu Dhabi. Ricordo le strade coperte di sabbia, gatti morti e una distesa di spesse cartoline: erano bigliettini di prostitute, con numeri di telefono e foto generate con l'intelligenza artificiale. Ne ho collezionate quante più potevo!</p>
+
+    <p class="q">A Firenze ci sono programmi che finanziano residenze artistiche, i cui posti però sono spesso assegnati ad artisti che vengono da fuori. Pensi che oggi le residenze in Italia rischino di restare delle bolle, senza un vero contatto né restituzione al territorio?</p>
+
+    <p>Dipende da chi le organizza e da come lavora l'artista. Penso che le «vere» residenze debbano essere più autonome, in cui il dialogo con la comunità e quello che le viene restituito dipendono dalla volontà dell'artista. Tanti vogliono solo riproporre quello che sanno fare. Che i posti vadano spesso ad artisti stranieri fa parte della società globalizzata. Per un emergente, italiano o straniero che sia, è l'opportunità di entrare in circoli privati ed elitari, di creare connessioni, di dialogare e di arricchire questo curriculum maledetto. D'altra parte penso che in Italia per essere considerato di valore, devi prima essere riconosciuto fuori. Non esiste la cultura del sostegno, gli italiani non credono negli italiani finché non arrivano gli americani a dare il valore a un talento. Allora cambia tutto. È così per il mio lavoro, come per gli altri: cinque mostre in Italia nel curriculum sono una cosa, cinque all'estero un'altra. Ma il lavoro è lo stesso, è ridicolo non trovi?!</p>
+
+    <p class="end-note">Intervista di Giorgia Migliorini · Foto di Keiko Vasarri</p>
+  </article>
+
+  <article class="article" id="article-en" hidden>
+    <div class="article-byline">Interview by Giorgia Migliorini</div>
+
+    <p>In his studio in San Casciano, Hugo Ciappi stretches a tightrope across the canvas between melancholy and irony, passing through the places and people of his everyday life. His thick, abundant, tactile paint gives us indistinct forms and faceless figures in which Ciappi recognises the characters in his life and, sometimes, himself. After coming up through the graffiti scene in Florence, the Academy of Fine Arts and a spell in London, Ciappi has exhibited in London, Rome, New York and Stockholm in just a few years. His shows have ranged from the MLAC at Sapienza to The Hole and his solo exhibition <em>Meet Me Halfway</em> at Richter Holtermann, the gallery that has officially represented him since 2026.</p>
+
+    <p>I met Hugo in March 2025, when the independent Berlin art magazine Hometown Journal ran a feature on him. I've followed his work from a distance ever since, watching him find his way and stand out among emerging artists. When I finally went to see him, the idea of interviewing him came up. At this strange but exhilarating point on the way to wider recognition, Hugo spoke to FUL Magazine about how he got here.</p>
+
+    <p class="q">Your love of art began on the streets of Florence. How did you get from graffiti to your first canvases?</p>
+
+    <p>I think it all started in high school, with a gang of friends I used to go out painting with. It was the only time all week when I felt good at something. I was the worst in the class at school, so it was a bit of a chance to redeem myself. It was good practice and a taste of what I do now. People who start painting by themselves begin with small things and might get obsessed with technique. With graffiti it was more like, &ldquo;I'm doing this, good or bad. They're going to paint over it anyway.&rdquo; The painting side only came in the last few years. But to do graffiti you had to wait for Friday or Saturday night. You'd spend the week getting organised and then it might pour, so you'd be out in the rain all night waiting for the ten minutes when it let up. It gradually started to feel limiting. I really wanted to work at a calmer pace and when I felt like it. So I started painting in my room. A lot of us went to the Academy after high school and finished. I didn't, partly because of the pandemic and partly because I'd decided to move to London. Moving made it serious. It went from &ldquo;I paint at home&rdquo; to &ldquo;I'm changing my life to do this.&rdquo;</p>
+
+    <p class="q">Your subjects are the people and places of your everyday life. There's a real vulnerability to them that becomes a slightly melancholy but always very funny kind of irony in the way you paint. Are you aware of that filter when you work, or do you think it's more unconscious?</p>
+
+    <p>It varies a lot from one piece to another. In some of them it looks as if I've taken moments of vulnerability and laughed at them, partly to make fun of how seriously figurative painting takes itself. Other times it comes more naturally. When I came back from London, where I'd eaten a ridiculous number of kebabs, I thought, I want to paint my regular kebab guy. It was a genuine moment. That's also how I came to paint my grandmother taking her blood pressure or my dad telling me to piss off. They're real, honest, sometimes hard moments, and I make fun of them almost without realising. I try to catch the moments when someone is really themselves and looks a little ridiculous without knowing it. If the medium, painting, is serious and the image I choose is very vulnerable, putting the two together feels almost like taking the piss. I used to like the word &ldquo;ironic&rdquo;. Now I'd say &ldquo;affectionate&rdquo;. A room, a landscape, a still life comes out looking ridiculous, though it doesn't want to. It just wants to be real. Genuinely tender. Figurative paintings are what I most love doing, but they take time and a certain frame of mind. The last figurative painting I did was six months ago. My grandfather had just died and it felt like the right moment. I haven't managed it since. I've painted empty rooms instead. I save actual irony for other things. In one painting I showed my girlfriend hesitating before diving into the river. I put her in it, but I was the one who didn't want to go in. A lot of my paintings are almost confessions. I use other people to say or do things I say or do. The show I'm doing in Prato in February will be about that, in a way: a game of putting truths next to lies and fictions. You don't have to work out which bit is true. I've said it, at least, on the quiet!</p>
+
+    <p class="q">You recently signed with Richter Holtermann Gallery in Stockholm. How did you meet, and what made you think it was the right place for your work?</p>
+
+    <p>Theo and Igor from Richter Holtermann got in touch before they opened the gallery. One day Igor wrote, &ldquo;I'm passing through Florence, I'm staying a night, let's meet.&rdquo; He came to the studio and made an initial selection of the pieces he liked best and thought were right for the gallery. A month later Theo came to collect everything. I clicked with them straight away. Maybe it's because they made a real effort to understand what I do, which you can't take for granted. Usually the people who try to understand your work are the ones who care about more than selling it. If someone only cares about the money, they might leave out the really big pieces, even if those would help people make better sense of the smaller, weaker ones. We did our first show, <em>Meet Me Halfway</em>, in 2025, and it went well, financially too. We started talking about working together for longer, and this summer they offered me exclusive representation in Sweden.</p>
+
+    <p class="q">Showing work in a new space also means encountering new ways of reading and receiving it. For an emerging artist that can even be an advantage. The work still escapes the categories it may come to be put in over time. Is that something you think about when you show in new places?</p>
+
+    <p>I'd say showing outside Italy is almost easier. The paintings take on something exotic. If I lived in Stockholm and painted what I saw there, those pictures would probably make a bigger impression in Italy than in Sweden! Though it's hard to be surprised these days. Everything you see in a gallery is more or less derivative, and we're often influenced more by how the art has been selected and shown than by the art itself.</p>
+
+    <p class="q">In the documentary <em>Days in the Studio</em>, put out by Hometown Journal on 14 March 2025, you show a painting that came out of an unpleasant experience with a gallery owner. It's part of a series in which you think about the gallery world, and you've included imitations of Jackson Pollock in the works. Did that unfortunate experience make you think about what it means to exhibit, especially as an emerging artist?</p>
+
+    <p>When you're starting out, you see galleries as a first chance to see some money and a way to reach an audience interested in art. But I think they could become obsolete in the next ten years. There's a desire to shake off institutions and their justifications. These days, you're considered a significant artist if your work has market value. It's a sick system, kept going in part by galleries that care more about selling a well-priced artist than about the integrity of the work.</p>
+
+    <p class="q">And sometimes paintings disappear after a show. They're sold without the artist knowing, or they end up in storage and the artist never gets paid.</p>
+
+    <p>I think very few people genuinely fall in love with what they see. They buy because someone vouches for the quality of the artist's work. It's like getting a certificate for your taste. Maybe you'd quite like a piece of crap, but when you go to buy it someone tells you, &ldquo;No, not that piece of crap. Let me show you another one.&rdquo; It's still crap, only more expensive. The whole system for putting a value on art has turned into an elaborate head trip. That goes for me, too. I have painter friends who think my work is better than theirs just because I'm working more. But the truth is, with a bit of luck, somebody put a magnifying glass on me. I do two or three more shows and I look better, but I've got nothing more than anyone else. It's what happens in the wider world too. Most of what gets our attention is imposed on us. We scroll through our phones, watch the news and take in whatever stories they put in front of us. We choose to let it happen. People, myself included, don't get to the bottom of things. They get drawn, almost compulsively, to whatever glitters, and then they never go and look to see whether it's a diamond or just a mirror catching the light.</p>
+
+    <p class="q">The first time we met, you told me the Fra Angelico exhibition at Palazzo Strozzi had partly influenced the series you're working on. Then that inspiration got tangled up with the need to talk about the present. Will you tell me about it?</p>
+
+    <p>It's a series I started almost two years ago. They were meant to be &ldquo;complete&rdquo; paintings, incorporating all the genres of classical painting. People often say, &ldquo;Your paintings are beautiful, I'd love to have one of your still lifes.&rdquo; And I want to say, &ldquo;Oh, come on, what do you want a still life for?&rdquo; I wanted an excuse to paint something bigger and more complicated. Then the series turned into something else altogether. All I saw around me were really self-referential exhibitions. I'd read flyers that said, under the title of the show, &ldquo;the artist's interest in the greyness of pavements&rdquo;, and I'd think, what kind of trip is this? I realised it wasn't the time to make work that was too inward-looking. 2026 was full of terrible news. I let that guide me, and that's how these paintings came about. They're almost a <em>work in progress</em>. There are other scenes under some of the scenes you see, news from the day before that we've already forgotten. At some point I'll decide they're finished, and what's left will be what was worth stopping to think about. That constant flow of information has made us sort of numb. I needed a moment to give each thing the time it deserved and put it onto the canvas my own way: a map of what's going on and how it might all be connected. Then when I went to see Fra Angelico at Palazzo Strozzi, I was interested in some of the works made up of a sequence of scenes, one next to the other. It was like watching a film. Seeing that helped me slow down, work more calmly and be more meticulous, as far as my hand will let me. At the moment Fra Angelico and I live in much the same way. He pretty much spent his time painting, without other worries. I feel lucky. He had to make sacrifices, though, because he was a friar. Luckily, I'm not!</p>
+
+    <p class="q">You're doing a residency in Prato in February, and last year you did one in the desert in Hatta, in the United Arab Emirates. How does working on a residency differ from working in your studio?</p>
+
+    <p>I went with an old flatmate from London. For ten days we were completely cut off in a tent in the middle of the desert. Only afterwards did I find out we were very close to the Strait of Hormuz. Painting there was an adventure, an old-fashioned expedition. It was productive too, because I was bored. There wasn't much else to do in the desert. The journey was inspiring as well. On the way there we stopped in Abu Dhabi. I remember the sand-covered streets, dead cats and thick postcards scattered everywhere. They were cards left by sex workers, with phone numbers and AI-generated photographs. I collected as many as I could!</p>
+
+    <p class="q">Florence has programmes that fund artist residencies, but the places often go to artists from elsewhere. Do you think residencies in Italy are in danger of becoming bubbles, with no real contact with local communities and nothing given back to them?</p>
+
+    <p>It depends on who organises them and how the artist works. I think &ldquo;real&rdquo; residencies should allow more autonomy, with the artists deciding how much to engage with the community and what to give back. A lot of people just want to repeat what they already know how to do. Places often going to foreign artists is part of living in a globalised society. For an emerging artist, Italian or otherwise, it's a chance to get into private, elite circles, make connections, talk to people and add to the damn CV. On the other hand, I think that in Italy you have to be recognised abroad before anyone here thinks you're worth anything. There's no culture of support. Italians don't believe in Italians until the Americans come along and say someone's talented. Then everything changes. It's true of my work, like anyone else's. Five shows in Italy on your CV are one thing, five abroad are another. But the work is the same. Ridiculous, isn't it?</p>
+
+    <p class="end-note">Interview by Giorgia Migliorini · Photography by Keiko Vasarri</p>
+  </article>
+
+  <script>
+    function setLang(lang){
+      document.getElementById('article-it').hidden = (lang !== 'it');
+      document.getElementById('article-en').hidden = (lang !== 'en');
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+  </script>
+</body>
+</html>
